@@ -1,4 +1,4 @@
-# AviSynth 4.0 (仮) 新言語仕様
+# AviSynth Neo (仮) 新言語仕様
 
 **関数が第一級オブジェクトに昇格！関数型プログラミング言語へ！！**
 
@@ -114,7 +114,7 @@ function MyFunc() {
     return MyFunc
 }
 a = MyFunc()
-String(a) # v4.0 or later => Named Function, before v4.0 => 123
+String(a) # Neo => Named Function, before => 123
 ```
 
 関数は評価されないと定義されません。
@@ -141,7 +141,7 @@ MyFuncB() # No error
 ```
 function MyFunc() { return 123 }
 a = MyFunc
-String(a) # v4.0 or later => Named Function, before v4.0 => 123
+String(a) # Neo => Named Function, before => 123
 ```
 
 これが適用されるのは、関数オブジェクトのみなので、組み込み関数やプラグイン関数は、以前と同じように関数呼び出しとして解釈されます。以下の例の場合、Version, Invertは関数呼び出しとなります。
