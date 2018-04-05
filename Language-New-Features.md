@@ -156,3 +156,44 @@ a = Version()
 function MyFunc(clip c) { return c.Invert() }
 a.MyFunc # Invert a clip
 ```
+
+## 組み込み関数の関数入力対応
+
+処理の内容をスクリプトの文字列で渡していた関数は、関数を渡せるバージョンが追加されました。
+
+### ScriptClip
+
+**ScriptClip(clip clip, func filter [, bool show, bool after_frame] )**
+
+例）
+```
+Version()
+ScriptClip(function[](clip c) {
+    c.Subtitle(String(current_frame))
+})
+```
+
+### ConditionalFilter
+
+**ConditionalFilter(clip testclip, clip source1, clip source2, func condition [, bool show] )**
+
+例）
+```
+a = Version()
+b = a.Invert()
+ConditionalFilter(a, a, b, function[](clip c) {
+    current_frame < 30 # if true return a else b
+})
+```
+
+### ConditionalSelect
+
+**ConditionalSelect(clip testclip, func get_index, clip source0 [, clip source1...] [, bool show] )**
+
+例）
+```
+Version()
+ConditionalSelect(function[](clip c) {
+    current_frame / 100
+}, subtitle("0"), subtitle("1"), subtitle("2"))
+```
