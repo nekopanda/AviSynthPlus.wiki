@@ -6,8 +6,13 @@
 
 関数はオブジェクト
 ```
-a = function(){}
+a = function(int x, int y){
+    return x + y
+}
 String(a) # Anonymous Function
+b = a
+String(b) # Anonymous Function
+String(a == b) # true
 ```
 
 引数にとったり
@@ -55,16 +60,40 @@ function MyFunc() { ... }
 global MyFunc = function(){ ... }
 ```
 
+普通の関数形式で定義された関数もオブジェクトです。
+```
+function MyFunc() { }
+a = MyFunc
+String(a) # Named Function
+```
+
+値の型に、新しく'func'が加わりました。
+```
+function MyFunc(func x, func y, int z) {
+    return x() + y() + z
+}
+a = MyFunc(function(){1},function(){2},3)
+String(a) # 6 (= 1 + 2 + 3)
+```
+
+```
+a = function(){}
+IsFunction(a) # true
+```
+
+
 スクリプトで定義した関数以外の関数（組み込み関数やプラグイン関数）は、**オブジェクトではありません**。
 ```
 a = Invert # Error: I don't know what 'Invert' means.
 ```
 
-組み込み関数やプラグイン関数も、Func関数を使えば関数オブジェクト化できます。
+組み込み関数やプラグイン関数も、func関数を使えば関数オブジェクト化できます。
 ```
-a = Func(Invert)
+a = func(Invert)
 Version().a() # Invert a clip
 ```
+
+
 
 ## 以前のAvisynthと非互換部分
 
