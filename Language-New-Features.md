@@ -60,7 +60,7 @@ global MyFunc = function(){ ... }
 a = Invert # Error: I don't know what 'Invert' means.
 ```
 
-組み込み関数やプラグイン関数も、Funcで関数オブジェクト化することができます。
+組み込み関数やプラグイン関数も、Func関数を使えば関数オブジェクト化できます。
 ```
 a = Func(Invert)
 Version().a() # Invert a clip
@@ -76,4 +76,54 @@ MyFunc(1) # Invalid arguments to function 'MyFunc'
 ```
 以前のAvisynthでは、これはエラーにはなりません。MyFuncは引数違いで複数定義され、引数にマッチする関数が呼ばれていました。
 
-※組み込み関数やプラグイン関数の、関数オーバーロードは有効です。（これが、組み込み関数やプラグイン関数が関数オブジェクトではない理由）
+※組み込み関数やプラグイン関数の関数オーバーロードは有効です。（これが、組み込み関数やプラグイン関数が関数オブジェクトではない理由）
+
+同じような理由で、同じ名前の変数と関数を定義すると、挙動が変わります。
+```
+global MyFunc = "123"
+function MyFunc() {
+    return MyFunc
+}
+a = MyFunc()
+String(a) # v3.0 or later => Named Function, before v3.0 => 123
+```
+
+関数は評価されないと定義されません。
+```
+function MyFuncA() {
+    function MyFuncB() {
+    }
+}
+MyFuncB() # There is no function named 'MyFuncB'
+```
+MyFuncBはMyFuncAの中で定義されており、MyFuncAは呼ばれていないため、MyFuncBは定義されません。以前のAvisynthでは、これはエラーにはなりません。関数はスクリプトを読み込んだ時点で、どこで定義されていようと関係なく、どこでも使える関数として定義される仕様となっていました。
+
+以下のようにMyFuncAを呼び出せば、MyFuncBが定義されます。
+```
+function MyFuncA() {
+    function MyFuncB() {
+    }
+}
+MyFuncA()
+MyFuncB() # No error
+```
+
+スクリプト関数単体で、引数括弧 `()` を省略した場合、関数呼び出しではなく、関数オブジェクトへの参照とみなされます。
+```
+function MyFunc() { return 123 }
+a = MyFunc
+String(a) # v3.0 or later => Named Function, before v3.0 => 123
+```
+
+これが適用されるのは、関数オブジェクトのみなので、組み込み関数やプラグイン関数は、以前と同じように関数呼び出しとして解釈されます。以下の例の場合、Version, Invertは関数呼び出しとなります。
+```
+Version
+Invert
+```
+
+また、メソッド形式で呼び出した場合も、以前と同じように関数呼び出しとして解釈されます。
+```
+a = Version()
+function MyFunc(clip c) { return c.Invert() }
+a.MyFunc # Invert a clip
+```
