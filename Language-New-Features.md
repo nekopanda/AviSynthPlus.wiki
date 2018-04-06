@@ -114,10 +114,10 @@ function MyFunc() {
     return MyFunc
 }
 a = MyFunc()
-String(a) # Neo => Named Function, before => 123
+String(a) # Neo => Named Function, Old version => 123
 ```
 
-関数は評価されないと定義されません。
+Neoでは関数は評価されないと定義されません。
 ```
 function MyFuncA() {
     function MyFuncB() {
@@ -127,7 +127,7 @@ MyFuncB() # There is no function named 'MyFuncB'
 ```
 MyFuncBはMyFuncAの中で定義されており、MyFuncAは呼ばれていないため、MyFuncBは定義されません。以前のAvisynthでは、これはエラーにはなりません。関数はスクリプトを読み込んだ時点で、どこで定義されていようと関係なく、どこでも使える関数として定義される仕様となっていました。
 
-以下のようにMyFuncAを呼び出せば、MyFuncBが定義されます。
+上のコードについては、Neoでは、以下のようにMyFuncAを呼び出せば、MyFuncBが定義されます。
 ```
 function MyFuncA() {
     function MyFuncB() {
@@ -137,11 +137,11 @@ MyFuncA()
 MyFuncB() # No error
 ```
 
-スクリプト関数単体で、引数括弧 `()` を省略した場合、関数呼び出しではなく、関数オブジェクトへの参照とみなされます。
+スクリプト関数単体で、引数括弧 `()` を省略した場合、Neoでは、関数呼び出しではなく、関数オブジェクトへの参照とみなされます。
 ```
 function MyFunc() { return 123 }
 a = MyFunc
-String(a) # Neo => Named Function, before => 123
+String(a) # Neo => Named Function, Old version => 123
 ```
 
 これが適用されるのは、関数オブジェクトのみなので、組み込み関数やプラグイン関数は、以前と同じように関数呼び出しとして解釈されます。以下の例の場合、Version, Invertは関数呼び出しとなります。
