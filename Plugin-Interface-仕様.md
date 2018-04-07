@@ -26,7 +26,7 @@
 | IsPlanar() | (packed RGB(RGBA) or YUY2)でない |
 |  |  |
 | BytesFromPixels(1) | planar: 1コンポーネントのバイト数, RGBXX: XX/8, YUY2: 2 |
-| RowSize() | BytesFromPixels(1) * width |
+| RowSize() | BytesFromPixels(1) * width (データ1行の有効バイト数) |
 |  |  |
 | BitsPerPixel() | 全コンポーネント合わせた1ピクセルあたりのビット数（情報量の参考値でしか使わない気がする） |
 | NumComponents() | 色コンポーネントの数（モノクロ=1,カラー=3,透過ありカラー=4） |
