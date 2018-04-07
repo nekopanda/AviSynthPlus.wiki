@@ -33,6 +33,21 @@
 | ComponentSize() | 1コンポーネント1要素のバイト数(1 or 2 or 4) |
 | BitsPerComponent() | 1コンポーネント1要素のビット数(8,10,12,14,16,32のいずれか) |
 
+全てのプレーンを処理するループ
+```
+const int planesYUV[] = { 0/*PLANAR_Y*/, PLANAR_U, PLANAR_V, PLANAR_A };
+const int planesRGB[] = { 0/*PLANAR_G*/, PLANAR_B, PLANAR_R, PLANAR_A };
+const int* planes = vi.IsRGB() ? planesRGB : planesYUV;
+int planes = vi.IsPlanar() ? vi.NumComponents() : 1
+for (int p = 0; p < vi.NumComponents(); p++) {
+  const int plane = planes[p];
+  const BYTE* ptr = frame->GetReadPtr(plane);
+  int pitch = frame->GetPitch(plane);
+  int rowsize = frame->GetRowSize(plane);
+  int height = frame->GetHeight(plane);
+  ...
+}
+```
 
 ## PVideoFrame
 
