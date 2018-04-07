@@ -38,8 +38,8 @@
 const int planesYUV[] = { 0/*PLANAR_Y*/, PLANAR_U, PLANAR_V, PLANAR_A };
 const int planesRGB[] = { 0/*PLANAR_G*/, PLANAR_B, PLANAR_R, PLANAR_A };
 const int* planes = vi.IsRGB() ? planesRGB : planesYUV;
-int planes = vi.IsPlanar() ? vi.NumComponents() : 1
-for (int p = 0; p < vi.NumComponents(); p++) {
+int numPlanes = vi.IsPlanar() ? vi.NumComponents() : 1
+for (int p = 0; p < numPlanes; p++) {
   const int plane = planes[p];
   const BYTE* ptr = frame->GetReadPtr(plane);
   int pitch = frame->GetPitch(plane);
