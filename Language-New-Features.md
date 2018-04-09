@@ -197,3 +197,18 @@ ConditionalSelect(function[](clip c) {
     current_frame / 100
 }, subtitle("0"), subtitle("1"), subtitle("2"))
 ```
+
+### Write系
+
+**WriteFile(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append, bool flush])**
+**WriteFileIf(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append, bool flush])**
+**WriteFileStart(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append])**
+**WriteFileEnd(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append])**
+
+例）
+```
+Version().ConvertToY()
+WriteFile("out.txt", function() {
+    string(current_frame) + ": " + string(YPlaneMedian())
+})
+```
