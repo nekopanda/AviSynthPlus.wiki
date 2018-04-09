@@ -198,7 +198,7 @@ ConditionalSelect(function[](clip c) {
 }, subtitle("0"), subtitle("1"), subtitle("2"))
 ```
 
-### Write系
+### WriteFile系
 
 **WriteFile(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append, bool flush])**
 
@@ -213,5 +213,17 @@ ConditionalSelect(function[](clip c) {
 Version().ConvertToY()
 WriteFile("out.txt", function() {
     string(current_frame) + ": " + string(YPlaneMedian())
+})
+```
+
+## エスケープ処理される文字列のサポート
+
+eプリフィックスが付いた文字列 `e"..."` は、バックスラッシュによるエスケープ処理が有効になります。
+
+例）
+```
+Version().ConvertToY()
+WriteFileStart("out.txt", function() {
+    e"foo\tbar\nhoge\thoge"
 })
 ```
