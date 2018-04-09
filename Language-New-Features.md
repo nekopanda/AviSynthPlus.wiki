@@ -201,8 +201,11 @@ ConditionalSelect(function[](clip c) {
 ### Write系
 
 **WriteFile(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append, bool flush])**
+
 **WriteFileIf(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append, bool flush])**
+
 **WriteFileStart(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append])**
+
 **WriteFileEnd(clip clip, string filename, func expression1 [, func expression2 [, ...]] [, bool append])**
 
 例）
