@@ -97,6 +97,7 @@ int __stdcall SetCacheHints(int cachehints, int frame_range) {
 		return GetDeviceTypes(child) &
 		  (DEV_TYPE_CPU | DEV_TYPE_CUDA);
 	}
+	return 0;
 }
 ```
 
