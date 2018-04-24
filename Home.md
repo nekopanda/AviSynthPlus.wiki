@@ -33,12 +33,12 @@ Avisynth本体が、クリップのSetCacheHintsを呼び出し、クリップ�
 まず、フィルタに対して、以下のような優先順で取得されるデバイス（複数の場合もあり）を、「クリップデバイス」、「子クリップに要求するデバイス」と定義する。
 
 クリップデバイス
-1. CACHE_GET_DEV_TYPEで返されたデバイス
+1. CACHE_GET_DEV_TYPEでデバイスが返されればそのデバイス
 2. DEV_TYPE_CPU
 
 子クリップに要求するデバイス
-1. CACHE_GET_CHILD_DEV_TYPEで返されたデバイス
-2. CACHE_GET_DEV_TYPEで返されたデバイス
+1. CACHE_GET_CHILD_DEV_TYPEでデバイスが返されればそのデバイス
+2. CACHE_GET_DEV_TYPEでデバイスが返されればそのデバイス
 3. DEV_TYPE_CPU
 
 フィルタがCACHE_GET_CHILD_DEV_TYPEやCACHE_GET_DEV_TYPEを実装していない場合（これらが0を返す場合）、次の優先順のデバイスが選択される。どっちも実装されていなければDEV_TYPE_CPUとなる。
