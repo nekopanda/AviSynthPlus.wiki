@@ -55,3 +55,22 @@ foreach(B in Aの引数に与えられたクリップ) {
 ```
 
 フィルタが独自にデバイスチェックを実装する場合などで、Avisynth本体のデバイスチェックを無効にしたい場合は、CACHE_GET_CHILD_DEV_TYPEでDEV_TYPE_ANYを返せば良い。
+
+## クリップデバイスの取得
+
+上で定義されたクリップデバイスは、以下のようなコードで取得される。
+
+```
+int GetDeviceTypes(const PClip& clip)
+{
+  int devtypes = (clip->GetVersion() >= 5) ? clip->SetCacheHints(CACHE_GET_DEV_TYPE, 0) : 0;
+  if (devtypes == 0) {
+    return DEV_TYPE_CPU;
+  }
+  return devtypes;
+}
+```
+
+クリップデバイスは、クリップが返すフレームのデバイスである。実際のデバイスは実行時にしか分からないので、ここでは、返す可能性のあるデバイスである。例えば、OnCPUやOnCUDAは要求に応じてどんなデバイスのフレームでも返すので、クリップデバイスはDEV_TYPE_ANYとなっている。
+
+フィルタが独自デバイスチェックを行う場合も、上記のコードで、クリップデバイスを取得すべきである。
