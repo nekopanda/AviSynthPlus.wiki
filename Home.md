@@ -43,8 +43,8 @@ Avisynth本体が、クリップのSetCacheHintsを呼び出し、クリップ�
 
 デバイスチェックの擬似コードを以下に示す。この擬似コードはクリップAのデバイスをチェックしている。
 ```
-devs = Aの子クリップに要求するデバイス
-foreach(B in Aの引数に与えられたクリップ) {
+devs = (Aの子クリップに要求するデバイス)
+foreach(B in (Aの引数に与えられたクリップ)) {
     child_devs = Bのクリップデバイス
     if((devs & child_devs) == 0) {
         throw // エラー
