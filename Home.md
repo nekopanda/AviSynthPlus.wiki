@@ -41,8 +41,6 @@ Avisynth本体が、クリップのSetCacheHintsを呼び出し、クリップ�
 2. CACHE_GET_DEV_TYPEでデバイスが返されればそのデバイス
 3. DEV_TYPE_CPU
 
-フィルタがCACHE_GET_CHILD_DEV_TYPEやCACHE_GET_DEV_TYPEを実装していない場合（これらが0を返す場合）、次の優先順のデバイスが選択される。どっちも実装されていなければDEV_TYPE_CPUとなる。
-
 クリップAのデバイスチェックは以下のようになる。
 ```
 devs = Aの子クリップに要求するデバイス
