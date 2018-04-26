@@ -93,7 +93,37 @@ a = func(Invert)
 Version().a() # Invert a clip
 ```
 
+## GRunTと比較
 
+ScriptClipを書きやすくするプラグインGRunTとNeoを比較してみよう。
+
+GRunTの紹介ページにある以下のコード
+```
+function bracket_luma(clip c, float th1, float th2) {
+    Assert(0 <= th1 && th1 < th2 && th2 <= 255, "Invalid thresholds!")
+    ScriptClip(c, """
+       avl = AverageLuma()
+       avl <= th1 ? last.BlankClip() : avl >= th2 ? last.BlankClip(color=color_white) : last
+    """, args="th1,th2", local=true)
+}
+```
+
+GRunTの良さをアピールするためのサンプルだが、Neoだと以下のように書ける。
+
+```
+function bracket_luma(clip c, float th1, float th2) {
+    Assert(0 <= th1 && th1 < th2 && th2 <= 255, "Invalid thresholds!")
+    ScriptClip(c, function[th1,th2]() {
+       avl = AverageLuma()
+       avl <= th1 ? last.BlankClip() : avl >= th2 ? last.BlankClip(color=color_white) : last
+    })
+}
+```
+
+GRunTと比べて以下のような違いがある。
+
+* 処理の内容を文字列で渡す必要がない
+* 使う変数は専用の構文で書けるので、記述量が減っている
 
 ## 以前のAvisynthと非互換部分
 
