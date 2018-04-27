@@ -1,6 +1,6 @@
 # AviSynth Neo (仮) 新言語仕様
 
-**関数が第一級オブジェクトに昇格！関数型プログラミング言語へ！！**
+**第一級オブジェクトとしての関数を導入！関数型プログラミング言語へ！！**
 
 ## 基本
 
@@ -9,9 +9,9 @@
 a = function(int x, int y){
     return x + y
 }
-String(a) # Anonymous Function
+String(a) # Function
 b = a
-String(b) # Anonymous Function
+String(b) # Function
 String(a == b) # true
 ```
 
