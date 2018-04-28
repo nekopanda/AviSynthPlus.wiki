@@ -4,7 +4,7 @@
 
 ## 基本
 
-関数はオブジェクト
+関数オブジェクトの基本
 ```
 a = function(int x, int y){
     return x + y
