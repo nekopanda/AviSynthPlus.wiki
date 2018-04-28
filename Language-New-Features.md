@@ -9,10 +9,10 @@
 a = function(int x, int y){
     return x + y
 }
-String(a) # Function
+MessageClip(String(a)) # Function
 b = a
-String(b) # Function
-String(a == b) # true
+MessageClip(String(b)) # Function
+MessageClip(String(a == b)) # true
 ```
 
 引数にとったり
@@ -23,7 +23,7 @@ function MyFunc(func f) {
 a = MyFunc(function(x, y) {
     return x + y
 })
-String(a) # 5
+MessageClip(String(a)) # 5
 ```
 
 戻り値で返したり
@@ -34,7 +34,7 @@ function MyFunc() {
     }
 }
 a = MyFunc()(2, 3)
-String(a) # 5
+MessageClip(String(a)) # 5
 ```
 
 仮引数の前に '[]' でその時点での変数をキャプチャ
@@ -47,24 +47,33 @@ function MyFunc() {
     }
 }
 a = MyFunc()()
-String(a) # 5
+MessageClip(String(a)) # 5
 ```
 
 ## 仕様詳細
 
-以下の２つは等価です。（globalに注意）
+関数オブジェクトは新しい構文で定義された関数です。
 ```
-function MyFunc() { ... }
+function[](){ ... }
 ```
+これまでの通常の関数定義と比べて名前のない関数のような形になっています。[]はオプションでなくても構いません。
+
+普通の関数形式で定義された関数は関数オブジェクトではありません（互換性維持のため）。
 ```
-global MyFunc = function(){ ... }
+function MyFunc() { return 123 }
+a = MyFunc
+MessageClip(String(a)) # 123 (Not Function)
 ```
 
-普通の関数形式で定義された関数もオブジェクトです。
+同様に組み込み関数やプラグイン関数も、関数オブジェクトではありません。
 ```
-function MyFunc() { }
-a = MyFunc
-String(a) # Named Function
+a = Invert # Error: I don't know what 'Invert' means.
+```
+
+関数オブジェクトでない関数は、func関数を使えば関数オブジェクト化できます。
+```
+a = func(Invert)
+Version().a() # Invert a clip
 ```
 
 値の型に、新しく'func'が加わりました。
@@ -73,29 +82,18 @@ function MyFunc(func x, func y, int z) {
     return x() + y() + z
 }
 a = MyFunc(function(){1},function(){2},3)
-String(a) # 6 (= 1 + 2 + 3)
+MessageClip(String(a)) # 6 (= 1 + 2 + 3)
 ```
 
+関数オブジェクトを判定するIsFunction関数が追加されています。
 ```
 a = function(){}
-IsFunction(a) # true
-```
-
-
-スクリプトで定義した関数以外の関数（組み込み関数やプラグイン関数）は、**オブジェクトではありません**。
-```
-a = Invert # Error: I don't know what 'Invert' means.
-```
-
-組み込み関数やプラグイン関数も、func関数を使えば関数オブジェクト化できます。
-```
-a = func(Invert)
-Version().a() # Invert a clip
+MessageClip(String(IsFunction(a))) # true
 ```
 
 ## GRunTと比較
 
-ScriptClipを書きやすくするプラグインGRunTとNeoを比較してみよう。
+ScriptClipを書きやすくするプラグインGRunTとNeoを比較してみましょう。
 
 GRunTの紹介ページにある以下のコード
 ```
@@ -108,7 +106,7 @@ function bracket_luma(clip c, float th1, float th2) {
 }
 ```
 
-GRunTの良さをアピールするためのサンプルだが、Neoだと以下のように書ける。
+GRunTの良さをアピールするためのサンプルですが、Neoだと以下のように書けます。
 
 ```
 function bracket_luma(clip c, float th1, float th2) {
@@ -120,72 +118,10 @@ function bracket_luma(clip c, float th1, float th2) {
 }
 ```
 
-GRunTと比べて以下のような違いがある。
+GRunTと比べて以下のような違いがあります。
 
 * 処理の内容を文字列で渡す必要がない
 * 使う変数は専用の構文で書けるので、記述量が減っている
-
-## 以前のAvisynthと非互換部分
-
-関数は変数として格納されるため、関数のオーバーロードは定義できなくなりました。
-```
-function MyFunc(a) { }
-function MyFunc(a, b, c) { } # This overrides 'MyFunc' definition
-MyFunc(1) # Invalid arguments to function 'MyFunc'
-```
-以前のAvisynthでは、これはエラーにはなりません。MyFuncは引数違いで複数定義され、引数にマッチする関数が呼ばれていました。
-
-※組み込み関数やプラグイン関数の関数オーバーロードは有効です。（これが、組み込み関数やプラグイン関数が関数オブジェクトではない理由）
-
-同じような理由で、同じ名前の変数と関数を定義すると、挙動が変わります。
-```
-global MyFunc = "123"
-function MyFunc() {
-    return MyFunc
-}
-a = MyFunc()
-String(a) # Neo => Named Function, Old version => 123
-```
-
-Neoでは関数は評価されないと定義されません。
-```
-function MyFuncA() {
-    function MyFuncB() {
-    }
-}
-MyFuncB() # There is no function named 'MyFuncB'
-```
-MyFuncBはMyFuncAの中で定義されており、MyFuncAは呼ばれていないため、MyFuncBは定義されません。以前のAvisynthでは、これはエラーにはなりません。関数はスクリプトを読み込んだ時点で、どこで定義されていようと関係なく、どこでも使える関数として定義される仕様となっていました。
-
-上のコードについては、Neoでは、以下のようにMyFuncAを呼び出せば、MyFuncBが定義されます。
-```
-function MyFuncA() {
-    function MyFuncB() {
-    }
-}
-MyFuncA()
-MyFuncB() # No error
-```
-
-スクリプト関数単体で、引数括弧 `()` を省略した場合、Neoでは、関数呼び出しではなく、関数オブジェクトへの参照とみなされます。
-```
-function MyFunc() { return 123 }
-a = MyFunc
-String(a) # Neo => Named Function, Old version => 123
-```
-
-これが適用されるのは、関数オブジェクトのみなので、組み込み関数やプラグイン関数は、以前と同じように関数呼び出しとして解釈されます。以下の例の場合、Version, Invertは関数呼び出しとなります。
-```
-Version
-Invert
-```
-
-また、メソッド形式で呼び出した場合も、以前と同じように関数呼び出しとして解釈されます。
-```
-a = Version()
-function MyFunc(clip c) { return c.Invert() }
-a.MyFunc # Invert a clip
-```
 
 ## 組み込み関数の関数入力対応
 
