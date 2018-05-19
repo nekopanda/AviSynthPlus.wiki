@@ -6,6 +6,8 @@ Avisynth+で追加された機能は[Avisynth+](http://avisynth.nl/index.php/Avi
 
 ### CUDA対応
 
+SetDeviceOpt(DEV_CUDA_PINNED_HOST)
+
 ### 関数オブジェクト
 
 （書きかけ）
