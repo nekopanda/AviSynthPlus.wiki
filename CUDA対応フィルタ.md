@@ -2,11 +2,13 @@ OnCPU()とOnCUDA()で囲った中で使えるフィルタ
 
 | Internal Filter | Description |
 |:-----------|:------------|
+|ConvertBits|dither!=1&fulls==falseの場合のみ|
 |Invert|
 |MergeLuma / MergeChroma|
 |Merge|
 |Crop|後でAlign()が必要※|
 |CropBottom|後でAlign()が必要※|
+|BicubicResize / BilinearResize / BlackmanResize / GaussResize / LanczosResize / Lanczos4Resize / PointResize / SincResize / Spline16Resize / Spline36Resize / Spline64Resize||
 |AlignedSplice / UnalignedSplice|フレームノータッチ|
 |AssumeFPS / AssumeScaledFPS / ChangeFPS / ConvertFPS|フレームノータッチ|
 |DeleteFrame|フレームノータッチ|
