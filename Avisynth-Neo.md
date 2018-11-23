@@ -21,6 +21,9 @@ OnCPUとOnCUDAでGPUとCPU間のデータ転送が行われます。OnCPUは「O
 
 最後のOnCUDAを忘れると酷いことになるので気をつけてください。
 
+* CUDAフィルタ実装
+  * [AviSynthCUDAFilters](https://github.com/nekopanda/AviSynthCUDAFilters)
+
 ## CUDA用にNeoで追加された関数
 
 ### OnCPU(clip, int "num_prefetch")
