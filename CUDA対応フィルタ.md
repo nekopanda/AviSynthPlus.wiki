@@ -1,4 +1,4 @@
-OnCPU()とOnCUDA()で囲った中で使えるフィルタ
+OnCPU()とOnCUDA()で囲った中で使えるフィルタ。[KFM](https://github.com/nekopanda/AviSynthCUDAFilters/releases)に入ってる、AvsCUDA.dllを追加した場合です。
 
 | Internal Filter | Description |
 |:-----------|:------------|
