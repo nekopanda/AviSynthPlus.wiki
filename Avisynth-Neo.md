@@ -2,6 +2,8 @@
 
 Avisynth+で追加された機能は[Avisynth+](http://avisynth.nl/index.php/AviSynth%2B)を参照。
 
+新しい構文が追加されているので、AvsPmodは[対応版](https://github.com/nekopanda/AvsPmod/releases)を使うことを推奨します。
+
 以下、[Neo](https://github.com/nekopanda/AviSynthPlus/releases)で追加された機能の説明です。
 
 # CUDA対応
