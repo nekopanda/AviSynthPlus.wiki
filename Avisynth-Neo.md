@@ -131,3 +131,9 @@ dot -Tsvg graph.txt -o graph.svg
   * nframes>0の場合のみ有効です。nframes間隔で繰り返しフィルタグラフを出力します。
 
 ## [関数オブジェクト](https://github.com/nekopanda/AviSynthPlus/wiki/Language-New-Features)
+
+## CUDAフィルタの開発方法
+
+[サンプル](https://github.com/nekopanda/AviSynthPlusCUDASample)や[AviSynthCUDAFilters](https://github.com/nekopanda/AviSynthCUDAFilters)を見てください。
+
+また、[デバイスチェック](https://github.com/nekopanda/AviSynthPlus/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF)や[Plugin Interface 仕様](https://github.com/nekopanda/AviSynthPlus/wiki/Plugin-Interface-%E4%BB%95%E6%A7%98)も参考になると思います。
