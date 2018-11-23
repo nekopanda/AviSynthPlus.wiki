@@ -44,6 +44,8 @@ OnCPUとOnCUDAでGPUとCPU間のデータ転送が行われます。OnCPUは「O
 * int device_index = 0
   * 実行するGPUを指定します。GPUが1つしかない場合は0しか使えません。GPUが2つあれば0か1が指定できます。数の制限とかはありません。
 
+[OnCPU/OnCUDAのより詳しい動作](https://github.com/nekopanda/AviSynthPlus/wiki/OnDevice)
+
 ### SetDeviceOpt(int)
 オプション設定
 * int
