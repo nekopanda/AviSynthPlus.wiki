@@ -1,4 +1,4 @@
-[Avisynth Neo](https://github.com/nekopanda/AviSynthPlus/releases) は Avisynth+ をベースに拡張されたAvisynthの派生版です。
+Avisynth Neo（[ダウンロードはこちら](https://github.com/nekopanda/AviSynthPlus/releases)）は Avisynth+ をベースに拡張されたAvisynthの派生版です。
 
 Avisynth+で追加された機能は[Avisynth+](http://avisynth.nl/index.php/AviSynth%2B)を参照。
 
