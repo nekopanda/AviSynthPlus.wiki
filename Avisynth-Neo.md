@@ -126,6 +126,4 @@ dot -Tsvg graph.txt -o graph.svg
 * bool repeat = false
   * nframes>0の場合のみ有効です。nframes間隔で繰り返しフィルタグラフを出力します。
 
-## 関数オブジェクト
-
-（書きかけ）
+## [関数オブジェクト](https://github.com/nekopanda/AviSynthPlus/wiki/Language-New-Features)
